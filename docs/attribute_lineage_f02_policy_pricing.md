@@ -69,12 +69,12 @@ However, step 2.2 reads directly from `RAW.POLICY_HEADER` (not `WORK.POLICY_HEAD
 
 Step 2.2 explicitly selects only 8 columns from `RAW.POLICY_HEADER`: `policy_number`, `customer_id`, `sum_insured`, `risk_factor`, `product_code`, `start_date`, `end_date`, and `rate` (from the join). The `age` column is **not** in this SELECT list.
 
-Step 2.3 then references `age` in discount calculations (lines 48-50). Because `age` was not carried forward from step 2.2, it will be uninitialized (missing) in the `WORK.POLICY_WITH_RATE` dataset. In SAS, comparisons involving missing numeric values evaluate to false, so:
-- `if age > 50` → false (missing is not > 50)
-- `else if age between 30 and 50` → **true in SAS** (missing numeric is treated as negative infinity for `BETWEEN`, but SAS `BETWEEN` is inclusive and missing is less than 30, so this is false)
+Step 2.3 then references `age` in discount calculations (lines 48-50). Because `age` was not carried forward from step 2.2, it will be uninitialized (missing) in the `WORK.POLICY_WITH_RATE` dataset. In SAS, missing numeric values are treated as negative infinity in comparisons:
+- `if age > 50` → false (missing is less than 50)
+- `else if age between 30 and 50` → false (missing is less than 30)
 - The `else` branch fires → `discount_amount = 0`
 
-**Net effect:** The age-based discount logic is effectively dead code. All policies will receive `discount_amount = 0`.
+**Net effect:** The age-based discount logic is effectively dead code. All policies receive `discount_amount = 0`.
 
 ---
 
