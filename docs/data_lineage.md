@@ -148,6 +148,83 @@ WORK.LOAN_EXPOSURE.loan_count ──► loan_opportunity (0-2 points) ───�
 WORK.POLICY_PREMIUM_CALC.premium_risk_bucket ──► risk_bonus (0-1 points) ───────┘
 ```
 
+### `annual_income` (RAW.CUSTOMER) — Detailed Attribute Lineage
+
+`annual_income` originates in `RAW.CUSTOMER` and flows through two processing paths. It is **never directly transformed** — no arithmetic, rounding, or recalculation is applied to the column value itself. However, it is used as an input to derive `high_income_flag` in f01, and it is ultimately **dropped** from the f01 output while **surviving as a passthrough** in the f04 output.
+
+#### Path 1: f01_customer_value (DROPPED — derivative only)
+
+```
+RAW.CUSTOMER.annual_income
+    │
+    ▼
+WORK.CUSTOMER_RAW.annual_income          [Step 1.1: SET RAW.CUSTOMER — implicit passthrough]
+    │
+    ├──► high_income_flag = (annual_income > 150000)    [Derived in step 1.1]
+    │
+    ▼
+WORK.CUSTOMER_JOIN                       [Step 1.4: SQL SELECT — annual_income NOT selected]
+    │                                     Only selects: id, age, age_group, high_income_flag,
+    │                                                   total_spend, visit_count
+    ▼
+FINAL.CUSTOMER_LTV_SUMMARY              [Step 1.5: annual_income ABSENT]
+                                          Only high_income_flag survives as the derivative
+```
+
+| Stage | Table | annual_income Present? | Transformation |
+|---|---|---|---|
+| Source | `RAW.CUSTOMER` | Yes | Origin |
+| Step 1.1 | `WORK.CUSTOMER_RAW` | Yes (implicit passthrough) | None on column; used to derive `high_income_flag` |
+| Step 1.4 | `WORK.CUSTOMER_JOIN` | **No — dropped** | Not included in SQL SELECT column list |
+| Step 1.5 | `FINAL.CUSTOMER_LTV_SUMMARY` | **No** | Only derivative `high_income_flag` present |
+
+**Key finding:** `annual_income` is consumed in f01 only to produce `high_income_flag`. The raw value is discarded at step 1.4. If analysts need the actual income figure alongside LTV data, the f01 SQL in step 1.4 would need to be modified to include `c.annual_income`.
+
+#### Path 2: f04_loan_portfolio (PASSTHROUGH — reaches final table)
+
+```
+RAW.CUSTOMER.annual_income
+    │
+    ▼
+WORK.LOAN_CUSTOMER_BASE.annual_income   [Step 4.1: SET RAW.CUSTOMER — implicit passthrough]
+    │                                     No transformation applied to annual_income.
+    │                                     Derives age_group and salaried_flag from other columns.
+    ▼
+WORK.LOAN_RISK_FEATURES.annual_income   [Step 4.4: MERGE BY customer_id — implicit passthrough]
+    │                                     SAS MERGE carries all columns from both tables.
+    │                                     annual_income is NOT used in risk_score calculation.
+    ▼
+FINAL.LOAN_PORTFOLIO_RISK.annual_income  [Step 4.5: SET — implicit passthrough]
+                                          Pure passthrough. No transformation at any stage.
+```
+
+| Stage | Table | annual_income Present? | Transformation |
+|---|---|---|---|
+| Source | `RAW.CUSTOMER` | Yes | Origin |
+| Step 4.1 | `WORK.LOAN_CUSTOMER_BASE` | Yes (implicit passthrough) | None |
+| Step 4.4 | `WORK.LOAN_RISK_FEATURES` | Yes (implicit passthrough via MERGE) | None |
+| Step 4.5 | `FINAL.LOAN_PORTFOLIO_RISK` | Yes | **Pure passthrough — no transformation** |
+
+**Key finding:** `annual_income` passes through the entire f04 pipeline untouched. It is not used in any calculation within f04 (not even for `risk_score`). It simply rides along as a descriptive attribute on the final loan risk table.
+
+#### Path 3: f05_cross_sell_propensity (NOT PRESENT)
+
+f05 consumes `FINAL.CUSTOMER_LTV_SUMMARY` (which dropped `annual_income`), `WORK.LOAN_EXPOSURE` (an aggregation that doesn't include it), and `WORK.POLICY_PREMIUM_CALC` (insurance domain, no customer income). **`annual_income` does not flow into f05 at all.**
+
+#### Summary
+
+| Final Output Table | annual_income Present? | How? |
+|---|---|---|
+| `FINAL.CUSTOMER_LTV_SUMMARY` (f01) | **No** | Dropped at step 1.4 SQL SELECT. Derivative `high_income_flag` survives. |
+| `FINAL.POLICY_PREMIUM_SNAPSHOT` (f02) | **No** | f02 reads from `RAW.POLICY_HEADER`, not `RAW.CUSTOMER` |
+| `FINAL.POLICY_CLAIM_RISK` (f03) | **No** | f03 reads from `RAW.CLAIMS` + `RAW.POLICY_HEADER`, not `RAW.CUSTOMER` |
+| `FINAL.LOAN_PORTFOLIO_RISK` (f04) | **Yes** | Pure passthrough from `RAW.CUSTOMER` through all stages |
+| `FINAL.CROSS_SELL_FEATURE_MART` (f05) | **No** | None of f05's input sources carry `annual_income` |
+
+#### Snowflake Migration Note
+
+In Snowflake, `annual_income` only needs to be mapped as a column in `ANALYTICS.LOAN_PORTFOLIO_RISK` (direct passthrough from `RAW.CUSTOMER.ANNUAL_INCOME`). If the business wants `annual_income` available in the LTV summary or the cross-sell feature mart, the transformation SQL for those tables would need to be explicitly extended to include it — the current SAS logic intentionally (or accidentally) drops it.
+
 ---
 
 ## 6. Entity Relationship Summary
