@@ -1,0 +1,8 @@
+{
+  "bundle": "t005_cross_sell_propensity",
+  "source_file": "f05_cross_sell_propensity.sas",
+  "source_blob_sha": "c121cb797648efe7109359ed96f3d6a1cef47d43",
+  "source_commit": "e6ca390147c7fdf7df4aee667c148ad809d75c06",
+  "tier": "real_data",
+  "notes": "Cross-sell feature mart: %normalize macro, three-way PROC SQL left join of staged LTV/loan/policy tables, composite propensity scoring + banding. Three staged inputs (FINAL.CUSTOMER_LTV_SUMMARY, WORK.LOAN_EXPOSURE, WORK.POLICY_PREMIUM_CALC) seeded with datalines."
+}

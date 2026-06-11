@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-06-11T18:46:09.390261+00:00",
+  "_captured_run_id": "r_019eb800d14f78f2b748abadb509555d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote RAW.POLICY_HEADER (6 rows, 7 columns).",
+    "NOTE: Wrote RAW.PREMIUM_RATES (3 rows, 2 columns).",
+    "NOTE: Wrote WORK.POLICY_HEADER_RAW (6 rows, 7 columns).",
+    "NOTE: Table WORK.POLICY_WITH_RATE created.",
+    "NOTE: Wrote WORK.POLICY_PREMIUM_CALC (6 rows, 12 columns)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

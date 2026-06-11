@@ -1,0 +1,64 @@
+Jenner 0.1.0 (Unlicensed - limited to 100 observations)
+Get a license at https://jenneranalytics.com/license
+
+NOTE: Option OBS changed to 100.
+NOTE: Library RAW assigned path=..
+NOTE: Library FINAL assigned path=..
+NOTE: DATA RAW.CUSTOMER
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: Read 6 rows from DATALINES.
+NOTE: Wrote RAW.CUSTOMER (6 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA RAW.LOAN_ACCOUNTS
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: Read 7 rows from DATALINES.
+NOTE: Wrote RAW.LOAN_ACCOUNTS (7 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.LOAN_CUSTOMER_BASE
+
+
+NOTE: Read 6 rows from RAW.CUSTOMER.
+NOTE: Wrote WORK.LOAN_CUSTOMER_BASE (6 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.LOAN_RAW
+
+
+NOTE: Read 7 rows from RAW.LOAN_ACCOUNTS.
+NOTE: Wrote WORK.LOAN_RAW (7 rows, 6 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table WORK.LOAN_EXPOSURE created.
+NOTE: PROC SQL statement used.
+NOTE: DATA WORK.LOAN_RISK_FEATURES
+
+NOTE: Stream 1 processed 6 rows, max BY-group size: 1 (O(1) memory verified)
+NOTE: Stream 2 processed 4 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote WORK.LOAN_RISK_FEATURES (6 rows, 11 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA FINAL.LOAN_PORTFOLIO_RISK
+
+
+NOTE: Read 6 rows from WORK.LOAN_RISK_FEATURES.
+NOTE: Wrote FINAL.LOAN_PORTFOLIO_RISK (6 rows, 11 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=FINAL.LOAN_PORTFOLIO_RISK
+
+NOTE: PROC PRINT completed: 6 observations printed, 11 variables

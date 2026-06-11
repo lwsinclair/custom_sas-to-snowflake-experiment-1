@@ -1,0 +1,71 @@
+Jenner 0.1.0 (Unlicensed - limited to 100 observations)
+Get a license at https://jenneranalytics.com/license
+
+NOTE: Option OBS changed to 100.
+NOTE: Library FINAL assigned path=..
+NOTE: DATA FINAL.CUSTOMER_LTV_SUMMARY
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: Read 6 rows from DATALINES.
+NOTE: Wrote FINAL.CUSTOMER_LTV_SUMMARY (6 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.LOAN_EXPOSURE
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: Read 4 rows from DATALINES.
+NOTE: Wrote WORK.LOAN_EXPOSURE (4 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.POLICY_PREMIUM_CALC
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: Read 5 rows from DATALINES.
+NOTE: Wrote WORK.POLICY_PREMIUM_CALC (5 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.CUST_LTV
+
+
+NOTE: Read 6 rows from FINAL.CUSTOMER_LTV_SUMMARY.
+NOTE: Wrote WORK.CUST_LTV (6 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.LOAN_EXPOSURE
+
+
+NOTE: Read 4 rows from WORK.LOAN_EXPOSURE.
+NOTE: Wrote WORK.LOAN_EXPOSURE (4 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.POLICY_PREMIUM
+
+
+NOTE: Read 5 rows from WORK.POLICY_PREMIUM_CALC.
+NOTE: Wrote WORK.POLICY_PREMIUM (5 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table WORK.CROSS_SELL_BASE created.
+NOTE: PROC SQL statement used.
+NOTE: DATA FINAL.CROSS_SELL_FEATURE_MART
+
+
+NOTE: Read 6 rows from WORK.CROSS_SELL_BASE.
+NOTE: Wrote FINAL.CROSS_SELL_FEATURE_MART (6 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=FINAL.CROSS_SELL_FEATURE_MART
+
+NOTE: PROC PRINT completed: 6 observations printed, 13 variables

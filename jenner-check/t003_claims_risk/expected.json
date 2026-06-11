@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-06-11T18:46:09.390261+00:00",
+  "_captured_run_id": "r_019eb800d7c179f2855fbee0508548c2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote RAW.CLAIMS (8 rows, 4 columns).",
+    "NOTE: Wrote RAW.POLICY_HEADER (5 rows, 4 columns).",
+    "NOTE: Table WORK.CLAIMS_JOIN created.",
+    "NOTE: Table WORK.POLICY_CLAIM_SUMMARY created.",
+    "NOTE: Wrote WORK.POLICY_CLAIM_RISK (5 rows, 6 columns)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,9 @@
+                                                   Policy Claim Risk                                                    
+
+  Obs  CLAIM_RISK_FLAG  POLICY_NUMBER  CUSTOMER_ID  TOTAL_CLAIM_AMOUNT  CLAIM_COUNT  HIGH_FREQ_FLAG
+    1  LOW              P0001                    1               20000            2               0
+    2  HIGH             P0002                    2               60000            1               0
+    3  HIGH             P0003                    3               57000            3               0
+    4  HIGH             P0004                    4               55000            1               0
+    5  LOW              P0005                    5                2000            1               0
+

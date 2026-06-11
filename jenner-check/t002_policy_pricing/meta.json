@@ -1,0 +1,8 @@
+{
+  "bundle": "t002_policy_pricing",
+  "source_file": "f02_policy_pricing.sas",
+  "source_blob_sha": "b032030c12a2eb438f7633fe763ddaa7b6a24ea7",
+  "source_commit": "e6ca390147c7fdf7df4aee667c148ad809d75c06",
+  "tier": "real_data",
+  "notes": "Policy pricing: coalesce() defaults, PROC SQL join to premium-rate master, base/discount/risk-loaded premium calc, risk bucketing. RAW.POLICY_HEADER/RAW.PREMIUM_RATES seeded with datalines."
+}

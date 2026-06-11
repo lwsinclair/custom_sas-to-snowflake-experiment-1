@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-06-11T18:46:09.390261+00:00",
+  "_captured_run_id": "r_019eb7feedb273a1a0592fed6ea4a557",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote RAW.CUSTOMER (8 rows, 3 columns).",
+    "NOTE: Wrote RAW.TRANSACTIONS (10 rows, 4 columns).",
+    "NOTE: Wrote WORK.CUSTOMER_RAW (8 rows, 5 columns).",
+    "NOTE: Wrote WORK.TRANSACTIONS_RAW (10 rows, 5 columns).",
+    "NOTE: Table WORK.TXN_AGG created."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "bundle": "t004_loan_portfolio",
+  "source_file": "f04_loan_portfolio.sas",
+  "source_blob_sha": "a420187830482c41a9900fe9525926ac06d4512b",
+  "source_commit": "e6ca390147c7fdf7df4aee667c148ad809d75c06",
+  "tier": "real_data",
+  "notes": "Loan portfolio risk: MERGE/BY customer_id, PROC SQL exposure aggregation, sum-accumulator risk scoring (risk_score + N), risk banding. RAW.CUSTOMER (keyed by customer_id)/RAW.LOAN_ACCOUNTS seeded with datalines."
+}

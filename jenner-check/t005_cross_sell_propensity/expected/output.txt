@@ -1,0 +1,10 @@
+                                                Cross-Sell Feature Mart                                                 
+
+  Obs  PROPENSITY_BAND  PROPENSITY_SCORE  CUSTOMER_ID  AGE_GROUP  LTV_BAND  LTV_SCORE  TOTAL_PRINCIPAL  LOAN_COUNT  FINAL_PREMIUM  PREMIUM_RISK_BUCKET  NORM_LTV_SCORE  NORM_TOTAL_PRINCIPAL  NORM_FINAL_PREMIUM
+    1  COLD                            2            1  ADULT      LOW           298.1           500000           2          15000  MEDIUM                        298.1                500000               15000
+    2  COLD                            3            3  SENIOR     MEDIUM        13750          1200000           1          18000  MEDIUM                        13750               1200000               18000
+    3  COLD                            1            4  ADULT      LOW            2520           840000           3          24750  MEDIUM                         2520                840000               24750
+    4  WARM                            4            5  ADULT      HIGH          59400            50000           1          22500  MEDIUM                        59400                 50000               22500
+    5  WARM                            4            2  MINOR      LOW           66.15                .           0          12500  LOW                           66.15                     0               12500
+    6  COLD                            3            6  ADULT      LOW             315                .           0              .                                  315                     0                   0
+

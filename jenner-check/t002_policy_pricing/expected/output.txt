@@ -1,0 +1,10 @@
+                                                Policy Premium Snapshot                                                 
+
+  Obs  PREMIUM_RISK_BUCKET  POLICY_NUMBER  CUSTOMER_ID  SUM_INSURED  RISK_FACTOR  RATE  PRODUCT_CODE  START_DATE    END_DATE  BASE_PREMIUM  DISCOUNT_AMOUNT  FINAL_PREMIUM
+    1  MEDIUM               P0001                    1       500000            1  0.03  MOTOR         2025-01-01  2025-12-31         15000                0          15000
+    2  MEDIUM               P0002                    2       250000          1.2  0.05  HEALTH        2025-02-01  2026-01-31         12500                0          15000
+    3  MEDIUM               P0003                    3      1000000          0.9  0.02  HOME          2025-03-01  2026-02-28         20000                0          18000
+    4  MEDIUM               P0004                    4       750000          1.1  0.03  MOTOR         2025-04-01  2026-03-31         22500                0          24750
+    5  MEDIUM               P0005                    5       300000          1.5  0.05  HEALTH        2025-05-01  2026-04-30         15000                0          22500
+    6  LOW                  P0006                    6            .            1  0.02  HOME          2025-06-01  2026-05-31             0                0              0
+

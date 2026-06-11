@@ -1,0 +1,8 @@
+{
+  "bundle": "t003_claims_risk",
+  "source_file": "f03_claims_risk.sas",
+  "source_blob_sha": "ddef3cdfb23895baea1826e189a75c5b59da5194",
+  "source_commit": "e6ca390147c7fdf7df4aee667c148ad809d75c06",
+  "tier": "real_data",
+  "notes": "Claims risk: PROC SQL inner join claims->policy, group-by aggregation (sum/count), risk-flag + high-freq indicator. RAW.CLAIMS/RAW.POLICY_HEADER seeded with datalines."
+}

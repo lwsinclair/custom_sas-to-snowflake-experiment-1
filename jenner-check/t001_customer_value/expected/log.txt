@@ -1,0 +1,59 @@
+Jenner 0.1.0 (Unlicensed - limited to 100 observations)
+Get a license at https://jenneranalytics.com/license
+
+NOTE: Option OBS changed to 100.
+NOTE: Library RAW assigned path=..
+NOTE: Library FINAL assigned path=..
+NOTE: DATA RAW.CUSTOMER
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: Read 8 rows from DATALINES.
+NOTE: Wrote RAW.CUSTOMER (8 rows, 3 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA RAW.TRANSACTIONS
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: Read 10 rows from DATALINES.
+NOTE: Wrote RAW.TRANSACTIONS (10 rows, 4 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.CUSTOMER_RAW
+
+
+NOTE: Read 8 rows from RAW.CUSTOMER.
+NOTE: Wrote WORK.CUSTOMER_RAW (8 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.TRANSACTIONS_RAW
+
+
+NOTE: Read 10 rows from RAW.TRANSACTIONS.
+NOTE: Wrote WORK.TRANSACTIONS_RAW (10 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TXN_AGG created.
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL 
+
+NOTE: Table WORK.CUSTOMER_JOIN created.
+NOTE: PROC SQL statement used.
+NOTE: DATA FINAL.CUSTOMER_LTV_SUMMARY
+
+
+NOTE: Read 8 rows from WORK.CUSTOMER_JOIN.
+NOTE: Wrote FINAL.CUSTOMER_LTV_SUMMARY (8 rows, 9 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=FINAL.CUSTOMER_LTV_SUMMARY
+
+NOTE: PROC PRINT completed: 8 observations printed, 9 variables

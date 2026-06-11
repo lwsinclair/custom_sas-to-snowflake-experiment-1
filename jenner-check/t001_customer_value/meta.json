@@ -1,0 +1,8 @@
+{
+  "bundle": "t001_customer_value",
+  "source_file": "f01_customer_value.sas",
+  "source_blob_sha": "a8ede605d97da03a8a53f643825994e92cc76176",
+  "source_commit": "e6ca390147c7fdf7df4aee667c148ad809d75c06",
+  "tier": "real_data",
+  "notes": "Customer LTV pipeline: DATA-step age_group/income-flag derivation, PROC SQL aggregation+left join, LTV banding with cats(). External RAW/FINAL libnames mapped to run dir; RAW.CUSTOMER/RAW.TRANSACTIONS seeded with shape-faithful datalines."
+}

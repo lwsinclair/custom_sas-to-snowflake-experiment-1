@@ -1,0 +1,10 @@
+                                                  Loan Portfolio Risk                                                   
+
+  Obs  LOAN_RISK_BAND  RISK_SCORE  AGE_GROUP  EMPLOYMENT_TYPE  CUSTOMER_ID  AGE  SALARIED_FLAG  TOTAL_PRINCIPAL  TOTAL_EMI  MAX_TENURE_YEARS  LOAN_COUNT
+    1  LOW                      2  ADULT      SALARIED                   1   25              1           500000      20000                 5           2
+    2  LOW                      1  MINOR      SELF                       2   17              0                0          0                 .           0
+    3  MEDIUM                   4  SENIOR     SALARIED                   3   64              1          1200000      40000                10           1
+    4  MEDIUM                   3  ADULT      SALARIED                   4   41              1           840000      35000                 7           3
+    5  LOW                      1  ADULT      SELF                       5   33              0            50000       3000               1.5           1
+    6  LOW                      1  ADULT      SALARIED                   6   52              1                0          0                 .           0
+
